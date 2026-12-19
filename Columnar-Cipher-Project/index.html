@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Columnar Cipher | Information Security</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="hero" id="home">
+    <div class="seal">C</div>
+    <h1>COLUMNAR CIPHER</h1>
+    <p class="tagline">The Art of Classical Transposition</p>
+    <p class="subtitle">Information Security Project</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="#algorithm" class="nav-link active">Algorithm</a>
+    <a href="#tool" class="nav-link">Cipher Tool</a>
+    <a href="#limitations" class="nav-link">Limitations</a>
+    <a href="#attacks" class="nav-link">Attacks</a>
+    <a href="#countermeasures" class="nav-link">Countermeasures</a>
+    <a href="#applications" class="nav-link">Applications</a>
+  </nav>
+
+  <main class="container">
+
+    <section class="content-card" id="algorithm">
+      <span class="section-number">01</span>
+      <h2>How the Algorithm Works</h2>
+      <p>
+        The Single Columnar Transposition Cipher is a classical encryption
+        technique. It rearranges the positions of letters in a message
+        using a secret keyword. The letters themselves remain unchanged.
+      </p>
+      <p>
+        The plaintext is written row by row into a grid. The columns are
+        then read in alphabetical order of the keyword letters to produce
+        the ciphertext.
+      </p>
+
+      <div class="formula-box">
+        <p><strong>Encryption:</strong> Write plaintext row by row, then read columns in key order.</p>
+        <p><strong>Decryption:</strong> Rebuild the columns in key order, then read rows.</p>
+      </div>
+
+      <h3>Example</h3>
+      <p>Plaintext: <strong>HELLOWORLD</strong></p>
+      <p>Keyword: <strong>ZEBRA</strong></p>
+      <p>Ciphertext: <strong>LREOODLLHW</strong></p>
+    </section>
+
+    <section class="content-card" id="how-grid">
+      <span class="section-number">02</span>
+      <h2>Alphabet Reference</h2>
+      <p>
+        The alphabet is used to understand the letters of the keyword.
+        The keyword determines the order in which columns are read.
+      </p>
+      <div class="alphabet-grid" id="alphabetGrid"></div>
+    </section>
+
+    <section class="content-card" id="tool">
+      <span class="section-number">03</span>
+      <h2>Encryption & Decryption Tool</h2>
+      <p class="section-intro">
+        Enter your message and secret keyword to perform encryption or decryption.
+      </p>
+
+      <div class="mode-buttons">
+        <button id="encryptTab" class="mode-btn selected" type="button">Encrypt</button>
+        <button id="decryptTab" class="mode-btn" type="button">Decrypt</button>
+      </div>
+
+      <label for="messageInput">Enter your message</label>
+      <textarea id="messageInput" placeholder="Type your message here..."></textarea>
+
+      <label for="keywordInput">Secret Keyword</label>
+      <input id="keywordInput" type="text" placeholder="Enter keyword (e.g. ZEBRA)">
+
+      <div class="tool-buttons">
+        <button id="runCipher" class="gold-btn" type="button">Run Cipher</button>
+        <button id="clearTool" class="outline-btn" type="button">Clear</button>
+      </div>
+
+      <label for="resultOutput">Result</label>
+      <textarea id="resultOutput" readonly placeholder="Your result will appear here..."></textarea>
+
+      <button id="copyResult" class="outline-btn copy-btn" type="button">Copy Result</button>
+
+      <p id="messageStatus" class="status-message" aria-live="polite"></p>
+
+      <div class="grid-area">
+        <h3>Visual Cipher Grid</h3>
+        <p id="gridDescription">Your columnar transposition grid will appear here.</p>
+        <div id="orderDisplay" class="order-display"></div>
+        <div id="cipherGrid" class="cipher-grid"></div>
+      </div>
+    </section>
+
+    <section class="content-card" id="limitations">
+      <span class="section-number">04</span>
+      <h2>Limitations</h2>
+      <ul>
+        <li>It does not change the actual letters, only their positions.</li>
+        <li>Short messages may provide limited protection.</li>
+        <li>Repeated use of the same keyword can reveal patterns.</li>
+        <li>It is vulnerable to cryptanalysis and is not suitable for modern secure communication.</li>
+      </ul>
+    </section>
+
+    <section class="content-card" id="attacks">
+      <span class="section-number">05</span>
+      <h2>Possible Attacks</h2>
+
+      <div class="info-box">
+        <h3>Brute Force Attack</h3>
+        <p>An attacker may try different possible column orders or keywords until a readable message is found.</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Known-Plaintext Attack</h3>
+        <p>If an attacker knows part of the original message and its encrypted form, this information may help reveal the transposition pattern.</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Pattern Analysis</h3>
+        <p>Repeated message structures and predictable text may provide clues about the arrangement of letters.</p>
+      </div>
+
+<div class="attack-simulator">
+  <h3>Brute Force Attack Simulator</h3>
+
+  <p>
+    Enter an encrypted message and the number of columns.
+    The simulator will test different column arrangements
+    and display possible plaintext results.
+  </p>
+
+  <label for="attackCipherInput">Encrypted Message</label>
+  <textarea id="attackCipherInput"
+    placeholder="Example: OLELH"></textarea>
+
+  <label for="attackColumns">Number of Columns</label>
+  <input type="number" id="attackColumns"
+    min="2" max="7" value="5">
+
+  <button id="runAttack" class="gold-btn" type="button">
+    Run Attack
+  </button>
+
+  <div id="attackStatus" class="status-message"
+    aria-live="polite"></div>
+
+  <div id="attackResults" class="attack-results"></div>
+</div>
+
+    </section>
+
+    <section class="content-card" id="countermeasures">
+      <span class="section-number">06</span>
+      <h2>Countermeasures</h2>
+      <ul>
+        <li>Use strong, unpredictable keywords for classroom demonstrations.</li>
+        <li>Avoid reusing the same key for different messages.</li>
+        <li>Do not rely on a classical transposition cipher to protect sensitive information.</li>
+        <li>For real security, use modern, well-reviewed encryption methods.</li>
+      </ul>
+    </section>
+
+    <section class="content-card" id="applications">
+      <span class="section-number">07</span>
+      <h2>Real-Life Applications</h2>
+      <ul>
+        <li>Learning the basic concepts of cryptography.</li>
+        <li>Demonstrating how transposition changes letter positions.</li>
+        <li>Classroom exercises and cybersecurity projects.</li>
+        <li>Understanding the history and development of encryption techniques.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Single Columnar Transposition Cipher</p>
+    <p>Information Security Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
